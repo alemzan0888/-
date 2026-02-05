@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Солнечная система — 3D обучение</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #050d2b, #000);
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+    header p {
+      max-width: 800px;
+      margin: auto;
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .planets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 25px rgba(0, 150, 255, 0.25);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #7dd3ff;
+    }
+    canvas {
+      display: block;
+      margin: 40px auto;
+      border-radius: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 Солнечная система</h1>
+  <p>
+    Интерактивный обучающий сайт для изучения строения Солнечной системы.
+    Здесь ты найдёшь подробные объяснения, яркие визуальные образы и 3D‑модель планет.
+  </p>
+</header>
+
+<section>
+  <h2>☀️ Строение Солнечной системы</h2>
+  <p>
+    Солнечная система состоит из Солнца — центральной звезды, и всех небесных тел,
+    которые вращаются вокруг него под действием гравитации. Основные элементы системы:
+  </p>
+  <ul>
+    <li>Солнце — источник света и тепла</li>
+    <li>8 планет и их спутники</li>
+    <li>Карликовые планеты (Плутон и др.)</li>
+    <li>Астероиды, кометы, метеорные тела</li>
+  </ul>
+</section>
+
+<section>
+  <h2>🪐 Планеты</h2>
+  <div class="planets">
+    <div class="card"><h3>Меркурий</h3><p>Самая близкая к Солнцу планета. Очень горячая днём и холодная ночью.</p></div>
+    <div class="card"><h3>Венера</h3><p>Самая горячая планета. Имеет плотную атмосферу из углекислого газа.</p></div>
+    <div class="card"><h3>Земля</h3><p>Единственная известная планета с жизнью. Имеет воду и атмосферу.</p></div>
+    <div class="card"><h3>Марс</h3><p>Красная планета. Учёные считают, что раньше на ней могла быть вода.</p></div>
+    <div class="card"><h3>Юпитер</h3><p>Самая большая планета. Газовый гигант с мощными бурями.</p></div>
+    <div class="card"><h3>Сатурн</h3><p>Известен своими красивыми кольцами.</p></div>
+    <div class="card"><h3>Уран</h3><p>Планета, вращающаяся «лёжа на боку».</p></div>
+    <div class="card"><h3>Нептун</h3><p>Самая дальняя планета. Отличается сильными ветрами.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>🌀 3D‑модель (пример)</h2>
+  <p>Ниже — простая 3D‑модель планеты. Её можно вращать и изучать визуально.</p>
+  <canvas id="scene" width="600" height="400"></canvas>
+</section>
+
+<footer>
+  <p>Учебный проект • Солнечная система • 3D</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById('scene');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, canvas.width / canvas.height, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+
+  renderer.setSize(canvas.width, canvas.height);
+
+  const geometry = new THREE.SphereGeometry(1.5, 64, 64);
+  const material = new THREE.MeshStandardMaterial({ color: 0x3399ff });
+  const planet = new THREE.Mesh(geometry, material);
+  scene.add(planet);
+
+  const light = new THREE.PointLight(0xffffff, 1);
+  light.position.set(5, 5, 5);
+  scene.add(light);
+
+  camera.position.z = 5;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    planet.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+
+</body>
+</html>
